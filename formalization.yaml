@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: Almost commuting matrices in the rank metric over arbitrary fields
+  description: >-
+    Given any positive tolerance ε, a single positive δ works for every field
+    and every matrix size n. If the commutator AB − BA has rank at most δn,
+    there are commuting matrices of the same size over the same field whose
+    differences from A and B each have rank at most εn. Each invertible input
+    has an invertible replacement, including when both inputs are invertible.
+  authors: [David Ganz]
+  responsible_maintainers: [David Ganz]
+  license: Apache-2.0
+classification:
+  arxiv: [math.RA, math.AC, math.GR]
+  msc2020: [15A27, 15A24, 15A30]
+sources:
+  - title: >-
+      Almost Commuting Matrices in the Rank Metric: Finite repairs over
+      arbitrary fields and the dimensions of plane representations
+    authors: [David Ganz]
+    type: paper
+    id: https://hexagonmath.org/2612.06947v1
+    license: CC-BY-4.0
+    location: Theorem A, section 1
+    relationship: formalizes
+    note: >-
+      The argument specializes the proof to two operators. It obtains the
+      required threshold by finite induction without prescribing a formula.
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+    note: Mathlib supplies matrix rank, polynomial rings and finite-dimensional linear algebra.
+status:
+  scope: >-
+    Theorem A in full, including both invertibility implications. The separate
+    Challenge intentionally omits one proof for comparison. Proof counts cover
+    the Solution and its project imports.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: almostCommutingMatrices
+      file: Solution.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Coding agents translated and adapted the manuscript, composed the
+        arguments in Lean and repaired proofs using compiler feedback.
+      prompting_notes: Preserve the uniform quantifiers and simultaneous invertibility guarantee.
+  notes: The original manuscript also disclosed AI assistance.
+fidelity:
+  divergences: >-
+    Matrix sizes are natural numbers, including zero. For positive n the
+    rank inequalities are the normalized bounds multiplied by n. The other
+    main theorems, lower examples and sharper rate questions are outside this entry.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: Agents compared the statement with the manuscript. No human review of this port is claimed.
+acknowledgements: See NOTICE for sources and credits.

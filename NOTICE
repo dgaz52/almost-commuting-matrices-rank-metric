@@ -1,0 +1,18 @@
+Almost commuting matrices in the rank metric
+Copyright 2026 David Ganz
+
+The original Lean contributions in this distribution are licensed under the
+Apache License, Version 2.0, including files with a copyright reservation.
+See LICENSE. Earlier manuscripts and third-party materials retain their
+respective licenses.
+
+The mathematical source is Theorem A in David Ganz, Almost Commuting
+Matrices in the Rank Metric, version 1, December 24, 2026.
+https://hexagonmath.org/2612.06947v1
+The source manuscript is available under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+The Lean development specializes the argument to pairs and changes the
+selection, elimination, curve and parameter arguments.
+
+Mathlib is imported as a dependency. The verification scripts follow the
+Palomar template at https://github.com/PalomarRegistry/PalomarTemplate.
